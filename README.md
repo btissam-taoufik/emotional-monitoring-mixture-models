@@ -26,18 +26,6 @@ Authors: Btissam Taoufik and Ahlam Taoufik · Course: Statistica Computazionale,
 6. **Mixture discriminant analysis (MclustDA).** Each emotional state is itself a mixture of 3 or 4 Gaussian sub-groups.
 7. **Mixture of experts (flexmix).** Cortisol regressed on heart rate, activity and EEG, with emotional state as a concomitant variable.
 
-## What I would do differently
-
-In the course report we treated the clustering step too much like a classification exercise: we mapped each cluster number to an emotional-state label and judged the clusters mainly with a confusion matrix and an error rate against the known labels. We lost marks for it, and rightly so.
-
-In a proper clustering analysis the labels stay hidden until the very end:
-
-- the number of groups and the covariance structure are chosen with internal criteria only (BIC, ICL);
-- cluster quality is described with unsupervised measures, such as the entropy of the assignments and the KL divergence between components;
-- the known labels are used once, at the end, as an external check, with a label-free index such as the Adjusted Rand Index rather than a confusion matrix built by renaming clusters.
-
-The supervised part of the project (EDDA and MDA) is where the labels belong, and that is where the error rate and the train/test validation are the right tools.
-
 ## A note on the perfect scores
 
 Every clustering method on the selected signals reached an Adjusted Rand Index of 1. Real biosensor data, with individual variability and measurement noise, would not separate this cleanly. The dataset is simulated, so these results describe the structure of the data rather than a model that would perform the same way in practice.
